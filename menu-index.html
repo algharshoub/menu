@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Al-Garshoub Menu | قائمة طعام القرشوب</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cairo (Arabic), Plus Jakarta Sans & Playfair Display (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- QRCode.js for instant scannable QR code generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#1C1917',
+            charcoal: '#292524',
+            alabaster: '#FAF7F2',
+            sand: '#F3ECE1',
+            amberGold: '#D97706',
+            brightGold: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Cairo"', 'serif'],
+            arabic: ['"Cairo"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar hiding for horizontal category pill bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle Moroccan geometric pattern overlay for header */
+    .moroccan-pattern {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(245, 158, 11, 0.08) 1px, #1C1917 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Print styling for QR stand modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-qr-area, #printable-qr-area * {
+        visibility: visible;
+      }
+      #printable-qr-area {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 420px;
+        height: fit-content;
+        box-shadow: none !important;
+        border: 2px solid #1C1917 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stone-200/80 text-stone-900 font-sans antialiased selection:bg-amber-200 selection:text-espresso">
+
+  <!-- Mobile-First Centered Frame (max-w-[520px] on desktop, full width on mobile) -->
+  <div id="app-shell" class="min-h-screen max-w-[520px] mx-auto bg-alabaster shadow-2xl shadow-stone-900/15 relative flex flex-col border-x border-stone-200/70">
+
+    <!-- STICKY TOP HEADER -->
+    <header id="sticky-header" class="sticky top-0 z-40 bg-espresso text-white moroccan-pattern shadow-lg border-b border-amber-500/20">
+      <!-- Top Brand & QR Trigger Row -->
+      <div class="px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Emblem Logo -->
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 p-0.5 shadow-md shadow-amber-950/50 shrink-0">
+            <div class="w-full h-full bg-espresso rounded-[14px] flex items-center justify-center border border-amber-400/30">
+              <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L14.5 8.5L20 11L14.5 13.5L12 19L9.5 13.5L4 11L9.5 8.5L12 3Z" />
+                <circle cx="12" cy="11" r="2" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
+          
+          <!-- Brand Name -->
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide text-amber-50 leading-tight">
+                AL-GARSHOUB
+              </h1>
+              <span class="text-amber-400 font-arabic font-bold text-base sm:text-lg leading-tight">
+                القرشوب
+              </span>
+            </div>
+            <p class="text-[11px] text-amber-200/80 font-medium tracking-wide truncate mt-0.5">
+              View-Only Digital Menu • <span class="font-arabic">قائمة الطعام الرقمية</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- QR Code Generator Button for Owner / Table Sharing -->
+        <button
+          id="open-qr-btn"
+          type="button"
+          aria-label="Show Table QR Code"
+          title="Table QR Code"
+          class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-amber-500/20 active:scale-95 text-amber-300 border border-amber-400/30 transition-all text-xs font-semibold"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z" />
+          </svg>
+          <span class="hidden xs:inline">QR</span>
+        </button>
+      </div>
+
+      <!-- Language Mode Switcher & Search Bar Container -->
+      <div class="px-4 pb-3 space-y-2.5">
+        <!-- Bilingual Mode Switcher Pills -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-charcoal/90 border border-white/10" role="group" aria-label="Language Mode">
+          <button
+            type="button"
+            data-lang-mode="both"
+            class="lang-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-center bg-amber-600 text-white shadow-sm"
+          >
+            Both <span class="font-arabic font-normal opacity-90">(عربي / EN)</span>
+          </button>
+          <button
+            type="button"
+            data-lang-mode="ar"
+            class="lang-btn py-1.5 px-2 rounded-lg text-xs font-arabic font-bold transition-all text-center text-stone-300 hover:text-white"
+          >
+            العربية فقط
+          </button>
+          <button
+            type="button"
+            data-lang-mode="en"
+            class="lang-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-center text-stone-300 hover:text-white"
+          >
+            English Only
+          </button>
+        </div>
+
+        <!-- Instant Live Bilingual Search -->
+        <div class="relative">
+          <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-stone-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Search dish, drink, or shisha... ابحث في القائمة"
+            class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-white/95 text-stone-900 placeholder-stone-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-inner"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute inset-y-0 right-2.5 items-center justify-center px-1.5 text-stone-400 hover:text-stone-700"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Category Bar + All Categories Drawer Trigger -->
+      <div class="bg-alabaster/95 backdrop-blur-md text-stone-800 border-t border-stone-200/80 px-3 py-2 flex items-center gap-2">
+        <!-- Quick All-Categories Grid Drawer Button -->
+        <button
+          id="open-cat-drawer-btn"
+          type="button"
+          aria-label="Browse all categories"
+          class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-espresso text-amber-400 hover:bg-charcoal active:scale-95 transition-all text-xs font-bold shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span id="all-cats-label">Sections</span>
+        </button>
+
+        <!-- Horizontal Scrollable Category Pills -->
+        <nav
+          id="category-pills-container"
+          aria-label="Menu Categories"
+          class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 scroll-smooth"
+        >
+          <!-- Dynamically populated category pills -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- HOSPITALITY VIEW-ONLY NOTICE BANNER -->
+    <div id="welcome-banner" class="mx-4 mt-3.5 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-200/80 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-lg shrink-0" aria-hidden="true">🫖</span>
+        <p id="banner-text" class="text-xs text-stone-700 leading-relaxed">
+          <span class="font-semibold text-espresso">Welcome to Al-Garshoub!</span> Browse our full menu below &amp; order directly with your server.
+          <span class="block font-arabic text-stone-600 mt-0.5">أهلاً بكم في القرشوب! تصفح القائمة واطلب مباشرة من النادل.</span>
+        </p>
+      </div>
+      <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300/60">
+        AED
+      </span>
+    </div>
+
+    <!-- MAIN MENU CONTENT AREA -->
+    <main id="menu-container" class="flex-1 px-4 pt-3 pb-10 space-y-7">
+      <!-- Category sections and item cards rendered via JS -->
+    </main>
+
+    <!-- EMPTY SEARCH STATE -->
+    <div id="empty-state" class="hidden flex-1 px-6 py-16 text-center flex-col items-center justify-center">
+      <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mb-4 mx-auto">
+        🔍
+      </div>
+      <h3 class="text-base font-bold text-espresso">No matching dishes found</h3>
+      <p class="font-arabic text-sm text-stone-500 mt-0.5">لم يتم العثور على أصناف مطابقة</p>
+      <p class="text-xs text-stone-500 mt-2 max-w-xs mx-auto">
+        Try searching with another keyword in English or Arabic (e.g., Tajine, Kebab, Tea, طاجين, شاي).
+      </p>
+      <button
+        id="reset-search-empty-btn"
+        type="button"
+        class="mt-5 px-5 py-2.5 rounded-xl bg-espresso text-amber-300 text-xs font-bold hover:bg-charcoal transition-colors"
+      >
+        Show Full Menu • عرض القائمة كاملة
+      </button>
+    </div>
+
+    <!-- VIEW-ONLY FOOTER -->
+    <footer class="bg-espresso text-stone-300 px-5 py-7 border-t border-amber-500/20 mt-auto">
+      <div class="text-center space-y-2.5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-amber-400/25 text-amber-300 text-xs font-semibold">
+          <span>✨</span>
+          <span>View-Only Digital Menu • قائمة للعرض فقط</span>
+        </div>
+        <p class="text-sm font-semibold text-white">
+          Please place your order with our staff
+        </p>
+        <p class="font-arabic text-base font-bold text-amber-400">
+          يرجى تقديم طلبك لأحد موظفينا
+        </p>
+        <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-stone-400">
+          <span>All prices are in UAE Dirhams (AED) • جميع الأسعار بالدرهم الإماراتي</span>
+          <button
+            id="footer-qr-btn"
+            type="button"
+            class="text-amber-400 hover:text-amber-300 underline underline-offset-2 font-medium"
+          >
+            Table QR Code
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- BACK TO TOP FLOATING BUTTON -->
+    <button
+      id="back-to-top-btn"
+      type="button"
+      aria-label="Back to top"
+      class="hidden fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-espresso text-amber-400 border border-amber-500/40 shadow-xl items-center justify-center hover:bg-charcoal active:scale-95 transition-all"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- ALL CATEGORIES QUICK JUMP MODAL / DRAWER -->
+  <div id="category-drawer" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="bg-alabaster w-full max-w-[520px] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 max-h-[82vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 bg-espresso text-white flex items-center justify-between border-b border-amber-500/20">
+        <div>
+          <h2 id="drawer-title" class="text-base font-bold text-amber-50">Menu Sections</h2>
+          <p class="font-arabic text-xs text-amber-300">أقسام القائمة (20 قسم)</p>
+        </div>
+        <button
+          id="close-cat-drawer-btn"
+          type="button"
+          aria-label="Close sections menu"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="drawer-categories-grid" class="p-4 overflow-y-auto grid grid-cols-2 gap-2.5">
+        <!-- Category jump cards populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE-SIDE QR CODE GENERATOR / PRINT STAND MODAL -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div id="printable-qr-area" class="bg-white w-full max-w-[390px] rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-espresso text-white moroccan-pattern px-5 py-4 flex items-center justify-between border-b border-amber-500/30">
+        <div>
+          <h2 id="qr-modal-title" class="font-serif text-lg font-bold text-amber-50">AL-GARSHOUB</h2>
+          <p class="font-arabic text-xs text-amber-300">امسح الرمز لعرض القائمة • Scan for Digital Menu</p>
+        </div>
+        <button
+          id="close-qr-btn"
+          type="button"
+          aria-label="Close QR Modal"
+          class="print:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- QR Code Body -->
+      <div class="p-6 text-center bg-alabaster">
+        <div class="inline-block p-4 bg-white rounded-2xl shadow-md border-2 border-amber-500/40">
+          <div id="qrcode-canvas" class="flex items-center justify-center"></div>
+        </div>
+
+        <div class="mt-4 space-y-1">
+          <p class="font-arabic text-lg font-extrabold text-espresso">مطعم وكافيه القرشوب</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-700">Scan Camera to View Menu</p>
+          <p class="font-arabic text-xs text-stone-600">وجّه كاميرا الهاتف نحو الرمز لتصفح قائمة الطعام</p>
+        </div>
+
+        <!-- Custom URL input for restaurant owner when hosting -->
+        <div class="mt-4 pt-4 border-t border-stone-200/80 text-left print:hidden">
+          <label for="qr-url-input" class="block text-[11px] font-semibold text-stone-600 mb-1">
+            Menu Link (Auto-detected or customize before printing):
+          </label>
+          <div class="flex gap-1.5">
+            <input
+              id="qr-url-input"
+              type="url"
+              class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-stone-300 bg-white text-stone-800 focus:outline-none focus:border-amber-600"
+            />
+            <button
+              id="update-qr-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-stone-800 text-white text-xs font-semibold hover:bg-espresso"
+            >
+              Update
+            </button>
+          </div>
+        </div>
+
+        <!-- Print / Download Stand Action Buttons -->
+        <div class="mt-4 grid grid-cols-2 gap-2.5 print:hidden">
+          <button
+            id="download-qr-btn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-colors flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span>Download PNG</span>
+          </button>
+          <button
+            id="print-qr-btn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-espresso hover:bg-charcoal text-amber-300 text-xs font-bold shadow-sm transition-colors flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            <span>Print QR Stand</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETE MENU DATASET & INTERACTIVE LOGIC -->
+  <script>
+    // Complete 179-item Al-Garshoub bilingual menu dataset
+    const MENU_ITEMS = [
+      {"id": 1, "catEn": "Soups", "catAr": "شوربة", "en": "Lentil soup", "ar": "شوربة عدس", "price": 10},
+      {"id": 2, "catEn": "Soups", "catAr": "شوربة", "en": "Mushroom soup", "ar": "شوربة مشروم", "price": 10},
+      {"id": 3, "catEn": "Soups", "catAr": "شوربة", "en": "Moroccan Bessara", "ar": "بصارة مغربية", "price": 10},
+      {"id": 4, "catEn": "Appetizers", "catAr": "مقبلات", "en": "Hummus", "ar": "حمص", "price": 10},
+      {"id": 5, "catEn": "Appetizers", "catAr": "مقبلات", "en": "Motabbal", "ar": "متبل", "price": 10},
+      {"id": 6, "catEn": "Appetizers", "catAr": "مقبلات", "en": "Baba Ghanoush", "ar": "بابا غنوج", "price": 10},
+      {"id": 7, "catEn": "Salads", "catAr": "سلطة", "en": "Arab Salad", "ar": "سلطة عربية", "price": 15},
+      {"id": 8, "catEn": "Salads", "catAr": "سلطة", "en": "Fattoush Salad", "ar": "سلطة فتوش", "price": 15},
+      {"id": 9, "catEn": "Plate", "catAr": "طبق", "en": "Liver Plate", "ar": "طبق كبدة", "price": 17},
+      {"id": 10, "catEn": "Plate", "catAr": "طبق", "en": "Potatoes", "ar": "بطاطس", "price": 10},
+      {"id": 11, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Chicken Fajita", "ar": "فاهيتا دجاج", "price": 25},
+      {"id": 12, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Chicken Quesadilla", "ar": "كاساديا دجاج", "price": 19},
+      {"id": 13, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Zinger", "ar": "زنجر", "price": 20},
+      {"id": 14, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Alexandrian Liver", "ar": "كبدة اسكندراني", "price": 6},
+      {"id": 15, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Falafel", "ar": "فلافل", "price": 5},
+      {"id": 16, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Falafel Extra", "ar": "فلافل اكسترا", "price": 7},
+      {"id": 17, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Eggs", "ar": "بيض", "price": 7},
+      {"id": 18, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Foul", "ar": "فول", "price": 7},
+      {"id": 19, "catEn": "Moroccan Sandwiches", "catAr": "ساندويتشات مغربية", "en": "Chicken Wrap", "ar": "طاوس دجاج", "price": 19},
+      {"id": 20, "catEn": "Moroccan Sandwiches", "catAr": "ساندويتشات مغربية", "en": "Kofta Wrap", "ar": "طاوس كفتة", "price": 19},
+      {"id": 21, "catEn": "Moroccan Sandwiches", "catAr": "ساندويتشات مغربية", "en": "Mix Wrap", "ar": "طاوس ميكس", "price": 23},
+      {"id": 22, "catEn": "Moroccan Sandwiches", "catAr": "ساندويتشات مغربية", "en": "Sausage", "ar": "سجق", "price": 19},
+      {"id": 23, "catEn": "Burger", "catAr": "برجر", "en": "Chicken Burger", "ar": "برجر دجاج", "price": 20},
+      {"id": 24, "catEn": "Burger", "catAr": "برجر", "en": "Beef Burger", "ar": "برجر لحم", "price": 20},
+      {"id": 25, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Beef Tikka", "ar": "تيكا لحم", "price": 20},
+      {"id": 26, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Beef Kebab", "ar": "كباب لحم", "price": 20},
+      {"id": 27, "catEn": "Sandwiches", "catAr": "ساندويتشات", "en": "Shish Tawook", "ar": "شيش طاووق", "price": 15},
+      {"id": 28, "catEn": "Pasta", "catAr": "باستا", "en": "Shrimp Pasta", "ar": "مكرونة بالجمبري", "price": 35},
+      {"id": 29, "catEn": "Pasta", "catAr": "باستا", "en": "Vegetable Pasta", "ar": "مكرونة بالخضار", "price": 20},
+      {"id": 30, "catEn": "Pasta", "catAr": "باستا", "en": "Bolognese Pasta", "ar": "مكرونة بولونيز", "price": 35},
+      {"id": 31, "catEn": "Pasta", "catAr": "باستا", "en": "Alfredo Pasta", "ar": "مكرونة ألفريدو", "price": 30},
+      {"id": 32, "catEn": "Biryani", "catAr": "برياني", "en": "Chicken Biryani Med", "ar": "برياني دجاج وسط", "price": 15},
+      {"id": 33, "catEn": "Biryani", "catAr": "برياني", "en": "Chicken Biryani Large", "ar": "برياني دجاج كبير", "price": 25},
+      {"id": 34, "catEn": "Grills", "catAr": "مشاوي", "en": "Kebab plate", "ar": "طبق كباب", "price": 30},
+      {"id": 35, "catEn": "Grills", "catAr": "مشاوي", "en": "Tikka meat plate", "ar": "طبق تيكا لحم", "price": 35},
+      {"id": 36, "catEn": "Grills", "catAr": "مشاوي", "en": "Shish tawook plate", "ar": "طبق شيش طاووق", "price": 25},
+      {"id": 37, "catEn": "Grills", "catAr": "مشاوي", "en": "Assorted grill plate", "ar": "طبق مشويات مشكلة", "price": 50},
+      {"id": 38, "catEn": "Grills", "catAr": "مشاوي", "en": "Hawawshi", "ar": "حواوشي", "price": 15},
+      {"id": 39, "catEn": "Grills", "catAr": "مشاوي", "en": "Hawawshi with Cheese", "ar": "حواوشي مع جبنة", "price": 18},
+      {"id": 40, "catEn": "Grills", "catAr": "مشاوي", "en": "Kofta Sandwich", "ar": "ساندويش كفتة", "price": 19},
+      {"id": 41, "catEn": "Grills", "catAr": "مشاوي", "en": "Kebab Sandwich", "ar": "ساندوتش كباب", "price": 15},
+      {"id": 42, "catEn": "Grills", "catAr": "مشاوي", "en": "Shish Tawook Sandwich", "ar": "ساندويتش شيش طاووق", "price": 15},
+      {"id": 43, "catEn": "Grills", "catAr": "مشاوي", "en": "Shish Tawook", "ar": "شيش طاووق", "price": 25},
+      {"id": 44, "catEn": "Grills", "catAr": "مشاوي", "en": "1/4 kg Kebab meat", "ar": "ربع كيلو كباب لحم", "price": 35},
+      {"id": 45, "catEn": "Grills", "catAr": "مشاوي", "en": "1/4 kg Assorted grill", "ar": "ربع كيلو مشويات مشكلة", "price": 45},
+      {"id": 46, "catEn": "Grills", "catAr": "مشاوي", "en": "1 kg Tikka meat", "ar": "كيلو تيكا لحم", "price": 95},
+      {"id": 47, "catEn": "Grills", "catAr": "مشاوي", "en": "1 kg Kebab meat", "ar": "كيلو كباب لحم", "price": 90},
+      {"id": 48, "catEn": "Grills", "catAr": "مشاوي", "en": "Whole charcoal chicken", "ar": "دجاجة كاملة على الفحم", "price": 38},
+      {"id": 49, "catEn": "Grills", "catAr": "مشاوي", "en": "1/2 charcoal chicken", "ar": "نصف دجاجة على الفحم", "price": 20},
+      {"id": 50, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Beef and Plum Tajine (Small)", "ar": "طاجين لحم بالبرقوق صغير", "price": 30},
+      {"id": 51, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Beef and Plum Tajine (Medium)", "ar": "طاجين لحم بالبرقوق وسط", "price": 40},
+      {"id": 52, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Beef and Plum Tajine (Large)", "ar": "طاجين لحم بالبرقوق كبير", "price": 55},
+      {"id": 53, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Chicken Tajine (Small)", "ar": "طاجين دجاج صغير", "price": 25},
+      {"id": 54, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Chicken Tajine (Medium)", "ar": "طاجين دجاج وسط", "price": 35},
+      {"id": 55, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Chicken Tajine (Large)", "ar": "طاجين دجاج كبير", "price": 45},
+      {"id": 56, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Meat Couscous Tajine (Small)", "ar": "طبق كسكس باللحم صغير", "price": 30},
+      {"id": 57, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Meat Couscous Tajine (Medium)", "ar": "طبق كسكس باللحم وسط", "price": 40},
+      {"id": 58, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Meat Couscous Tajine (Large)", "ar": "طبق كسكس باللحم كبير", "price": 55},
+      {"id": 59, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Chicken Couscous Tajine (Small)", "ar": "طبق كسكس بالدجاج صغير", "price": 25},
+      {"id": 60, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Chicken Couscous Tajine (Medium)", "ar": "طبق كسكس بالدجاج وسط", "price": 35},
+      {"id": 61, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Chicken Couscous Tajine (Large)", "ar": "طبق كسكس بالدجاج كبير", "price": 45},
+      {"id": 62, "catEn": "Moroccan Tajine", "catAr": "طاجين مغربي", "en": "Kofta Tajine", "ar": "طاجن كفتة", "price": 30},
+      {"id": 63, "catEn": "Shawarma", "catAr": "شاورما", "en": "Shawarma plate", "ar": "طبق شاورما", "price": 30},
+      {"id": 64, "catEn": "Shawarma", "catAr": "شاورما", "en": "Arabic shawarma", "ar": "ساندويتش شاورما عربي", "price": 15},
+      {"id": 65, "catEn": "Shawarma", "catAr": "شاورما", "en": "Shawarma with hummus", "ar": "شاورما بالحمص", "price": 20},
+      {"id": 66, "catEn": "Pizza", "catAr": "بيتزا", "en": "Meat Pizza", "ar": "بيتزا لحم", "price": 30},
+      {"id": 67, "catEn": "Pizza", "catAr": "بيتزا", "en": "Shrimp Pizza", "ar": "بيتزا جمبري", "price": 35},
+      {"id": 68, "catEn": "Pizza", "catAr": "بيتزا", "en": "Vegetable Pizza", "ar": "بيتزا خضار", "price": 20},
+      {"id": 69, "catEn": "Pizza", "catAr": "بيتزا", "en": "Chicken Pizza", "ar": "بيتزا دجاج", "price": 30},
+      {"id": 70, "catEn": "Pizza", "catAr": "بيتزا", "en": "Pepperoni Pizza", "ar": "بيتزا بيبروني", "price": 30},
+      {"id": 71, "catEn": "Pizza", "catAr": "بيتزا", "en": "Tuna Pizza", "ar": "بيتزا تونة", "price": 30},
+      {"id": 72, "catEn": "Pizza", "catAr": "بيتزا", "en": "Mixed Pizza", "ar": "بيتزا مشكلة", "price": 35},
+      {"id": 73, "catEn": "Breakfast", "catAr": "فطور", "en": "Northern Moroccan Breakfast", "ar": "فطور مغربي شمالي", "price": 35},
+      {"id": 74, "catEn": "Breakfast", "catAr": "فطور", "en": "Traditional Moroccan Breakfast", "ar": "فطور مغربي بلدي", "price": 35},
+      {"id": 75, "catEn": "Breakfast", "catAr": "فطور", "en": "Levantine Breakfast", "ar": "فطور شامي", "price": 25},
+      {"id": 76, "catEn": "Breakfast", "catAr": "فطور", "en": "Egyptian Breakfast", "ar": "فطور مصري", "price": 25},
+      {"id": 77, "catEn": "Breakfast", "catAr": "فطور", "en": "Mortadella", "ar": "مرتديلا", "price": 10},
+      {"id": 78, "catEn": "Breakfast", "catAr": "فطور", "en": "Shakshouka", "ar": "شكشوكة", "price": 15},
+      {"id": 79, "catEn": "Breakfast", "catAr": "فطور", "en": "Foul with oil", "ar": "فول بالزيت", "price": 10},
+      {"id": 80, "catEn": "Breakfast", "catAr": "فطور", "en": "Foul with tahini", "ar": "فول بالطحينة", "price": 13},
+      {"id": 81, "catEn": "Breakfast", "catAr": "فطور", "en": "Foul with tomatoes", "ar": "فول بالطماطم", "price": 10},
+      {"id": 82, "catEn": "Breakfast", "catAr": "فطور", "en": "Falafel", "ar": "فلافل", "price": 10},
+      {"id": 83, "catEn": "Breakfast", "catAr": "فطور", "en": "Halloumi cheese", "ar": "جبنة حلومي", "price": 15},
+      {"id": 84, "catEn": "Msemen", "catAr": "مسمن", "en": "Msemen with Amlou", "ar": "مسمن املو", "price": 8},
+      {"id": 85, "catEn": "Msemen", "catAr": "مسمن", "en": "Msemen with Honey", "ar": "مسمن عسل", "price": 5},
+      {"id": 86, "catEn": "Msemen", "catAr": "مسمن", "en": "Msemen with Jam", "ar": "مسمن مربى", "price": 5},
+      {"id": 87, "catEn": "Msemen", "catAr": "مسمن", "en": "Msemen with Cheese", "ar": "مسمن جبن", "price": 5},
+      {"id": 88, "catEn": "Msemen", "catAr": "مسمن", "en": "Msemen with Egg", "ar": "مسمن بيض", "price": 7},
+      {"id": 89, "catEn": "Harsha", "catAr": "حرشة", "en": "Plain Harsha", "ar": "حرشة", "price": 5},
+      {"id": 90, "catEn": "Harsha", "catAr": "حرشة", "en": "Harsha with Honey", "ar": "حرشة عسل", "price": 7},
+      {"id": 91, "catEn": "Harsha", "catAr": "حرشة", "en": "Harsha with Jam", "ar": "حرشة مربى", "price": 7},
+      {"id": 92, "catEn": "Harsha", "catAr": "حرشة", "en": "Harsha with cheese", "ar": "حرشة جبن", "price": 7},
+      {"id": 93, "catEn": "Harsha", "catAr": "حرشة", "en": "Harsha with Amlou", "ar": "حرشة املو", "price": 10},
+      {"id": 94, "catEn": "Desserts", "catAr": "حلويات", "en": "Muhallabia", "ar": "مهلبية", "price": 15},
+      {"id": 95, "catEn": "Desserts", "catAr": "حلويات", "en": "Rice Pudding", "ar": "أرز بالحليب", "price": 20},
+      {"id": 96, "catEn": "Desserts", "catAr": "حلويات", "en": "Custard", "ar": "كاسترد", "price": 15},
+      {"id": 97, "catEn": "Desserts", "catAr": "حلويات", "en": "Jelly", "ar": "جيلي", "price": 15},
+      {"id": 98, "catEn": "Desserts", "catAr": "حلويات", "en": "Sahlab", "ar": "سحلب", "price": 15},
+      {"id": 99, "catEn": "Desserts", "catAr": "حلويات", "en": "Sahlab Nuts", "ar": "سحلب مكسرات", "price": 20},
+      {"id": 100, "catEn": "Desserts", "catAr": "حلويات", "en": "Sahlab Fruit", "ar": "سحلب فواكه", "price": 25},
+      {"id": 101, "catEn": "Desserts", "catAr": "حلويات", "en": "Umm Ali", "ar": "أم علي", "price": 15},
+      {"id": 102, "catEn": "Desserts", "catAr": "حلويات", "en": "Fruit Plate", "ar": "صحن فواكه", "price": 25},
+      {"id": 103, "catEn": "Desserts", "catAr": "حلويات", "en": "Fruit Salad", "ar": "سلطة فواكه", "price": 25},
+      {"id": 104, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Mango", "ar": "مانجو", "price": 20},
+      {"id": 105, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Orange", "ar": "برتقال", "price": 20},
+      {"id": 106, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Lemon mint", "ar": "ليمون نعناع", "price": 20},
+      {"id": 107, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Strawberry", "ar": "فراولة", "price": 20},
+      {"id": 108, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Pomegranate", "ar": "رمان", "price": 20},
+      {"id": 109, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Guava", "ar": "جوافة", "price": 20},
+      {"id": 110, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Pineapple", "ar": "أناناس", "price": 20},
+      {"id": 111, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Fruit cocktail", "ar": "كوكتيل فواكه", "price": 25},
+      {"id": 112, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Avocado", "ar": "أفوكادو", "price": 20},
+      {"id": 113, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Banana with milk", "ar": "موز بالحليب", "price": 20},
+      {"id": 114, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Kiwi", "ar": "كيوي", "price": 25},
+      {"id": 115, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Carrot", "ar": "جزر", "price": 20},
+      {"id": 116, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Ice coffee", "ar": "قهوة مثلجة", "price": 20},
+      {"id": 117, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Mojito Birell", "ar": "موهيتو بيريل", "price": 25},
+      {"id": 118, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Lemon mint mojito", "ar": "موهيتو ليمون نعناع", "price": 25},
+      {"id": 119, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Strawberry Mojito", "ar": "موهيتو فراولة", "price": 25},
+      {"id": 120, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Orange and carrot cocktail", "ar": "كوكتيل برتقال وجزر", "price": 20},
+      {"id": 121, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Red Bull", "ar": "ريد بول", "price": 15},
+      {"id": 122, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Vanilla milkshake", "ar": "ميلك شيك فانيليا", "price": 20},
+      {"id": 123, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Mango milkshake", "ar": "ميلك شيك مانجو", "price": 20},
+      {"id": 124, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Strawberry milkshake", "ar": "ميلك شيك فراولة", "price": 20},
+      {"id": 125, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Chocolate milkshake", "ar": "ميلك شيك شوكولاتة", "price": 20},
+      {"id": 126, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Barbican barley", "ar": "بربيكان شعير", "price": 10},
+      {"id": 127, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Miranda", "ar": "ميرندا", "price": 8},
+      {"id": 128, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "7 Up", "ar": "سفن أب", "price": 8},
+      {"id": 129, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Dew", "ar": "ديو", "price": 8},
+      {"id": 130, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Pepsi", "ar": "بيبسي", "price": 8},
+      {"id": 131, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Barbican peach", "ar": "بربيكان خوخ", "price": 10},
+      {"id": 132, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Barbican apple", "ar": "بربيكان تفاح", "price": 10},
+      {"id": 133, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Barbican pineapple", "ar": "بربيكان أناناس", "price": 10},
+      {"id": 134, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Barbican pomegranate", "ar": "بربيكان رمان", "price": 10},
+      {"id": 135, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Barbican Strawberry", "ar": "بربيكان فراولة", "price": 10},
+      {"id": 136, "catEn": "Cold Drinks", "catAr": "عصائر باردة", "en": "Water", "ar": "ماء", "price": 3},
+      {"id": 137, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Cappuccino", "ar": "كابتشينو", "price": 15},
+      {"id": 138, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Americano", "ar": "أمريكانو", "price": 15},
+      {"id": 139, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Turkish coffee", "ar": "قهوة تركية", "price": 12},
+      {"id": 140, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Green tea", "ar": "شاي أخضر", "price": 10},
+      {"id": 141, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Red tea", "ar": "شاي أحمر", "price": 10},
+      {"id": 142, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Coffee latte", "ar": "كافيه لاتيه", "price": 15},
+      {"id": 143, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Hot chocolate", "ar": "شوكولاتة ساخنة", "price": 15},
+      {"id": 144, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Halba", "ar": "حلبة", "price": 10},
+      {"id": 145, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Chamomile", "ar": "بابونج", "price": 10},
+      {"id": 146, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Mint", "ar": "نعناع", "price": 10},
+      {"id": 147, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Ginger", "ar": "زنجبيل", "price": 10},
+      {"id": 148, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Nescafe", "ar": "نسكافيه", "price": 10},
+      {"id": 149, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Nescafe with Milk", "ar": "نسكافيه بالحليب", "price": 15},
+      {"id": 150, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Zhourat tea", "ar": "شاي زهورات", "price": 10},
+      {"id": 151, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Halba with milk", "ar": "حلبة بالحليب", "price": 15},
+      {"id": 152, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Karak tea", "ar": "شاي كرك", "price": 10},
+      {"id": 153, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Sage", "ar": "ميرمية", "price": 10},
+      {"id": 154, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Thyme", "ar": "زعتر", "price": 10},
+      {"id": 155, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Espresso", "ar": "إسبريسو", "price": 12},
+      {"id": 156, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Hibiscus", "ar": "كركديه", "price": 10},
+      {"id": 157, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Cinnamon", "ar": "قرفة", "price": 10},
+      {"id": 158, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Moroccan tea", "ar": "شاي مغربي", "price": 25},
+      {"id": 159, "catEn": "Hot Drinks", "catAr": "مشاريب ساخنة", "en": "Anise", "ar": "يانسون", "price": 10},
+      {"id": 160, "catEn": "Shisha", "catAr": "شيشة", "en": "Apple", "ar": "تفاح", "price": 30},
+      {"id": 161, "catEn": "Shisha", "catAr": "شيشة", "en": "Lemon Mint", "ar": "ليمون نعناع", "price": 20},
+      {"id": 162, "catEn": "Shisha", "catAr": "شيشة", "en": "Mint Gum", "ar": "علكة نعناع", "price": 20},
+      {"id": 163, "catEn": "Shisha", "catAr": "شيشة", "en": "Gum", "ar": "علكة", "price": 20},
+      {"id": 164, "catEn": "Shisha", "catAr": "شيشة", "en": "Blueberry", "ar": "توت أزرق", "price": 20},
+      {"id": 165, "catEn": "Shisha", "catAr": "شيشة", "en": "Strawberry", "ar": "فراولة", "price": 20},
+      {"id": 166, "catEn": "Shisha", "catAr": "شيشة", "en": "Kiwi", "ar": "كيوي", "price": 20},
+      {"id": 167, "catEn": "Shisha", "catAr": "شيشة", "en": "Orange", "ar": "برتقال", "price": 20},
+      {"id": 168, "catEn": "Shisha", "catAr": "شيشة", "en": "Mint", "ar": "نعناع", "price": 20},
+      {"id": 169, "catEn": "Shisha", "catAr": "شيشة", "en": "Watermelon", "ar": "بطيخ", "price": 20},
+      {"id": 170, "catEn": "Shisha", "catAr": "شيشة", "en": "Vanilla", "ar": "فانيليا", "price": 20},
+      {"id": 171, "catEn": "Shisha", "catAr": "شيشة", "en": "Cinnamon", "ar": "قرفة", "price": 20},
+      {"id": 172, "catEn": "Shisha", "catAr": "شيشة", "en": "Cinnamon Gum", "ar": "علكة قرفة", "price": 20},
+      {"id": 173, "catEn": "Shisha", "catAr": "شيشة", "en": "Grape", "ar": "عنب", "price": 20},
+      {"id": 174, "catEn": "Shisha", "catAr": "شيشة", "en": "Grape Mint", "ar": "عنب نعناع", "price": 20},
+      {"id": 175, "catEn": "Shisha", "catAr": "شيشة", "en": "Fancy Apple", "ar": "تفاح فاخر", "price": 25},
+      {"id": 176, "catEn": "Shisha", "catAr": "شيشة", "en": "Saloum", "ar": "سلوم", "price": 15},
+      {"id": 177, "catEn": "Shisha", "catAr": "شيشة", "en": "Kas", "ar": "قص", "price": 20},
+      {"id": 178, "catEn": "Shisha", "catAr": "شيشة", "en": "Cocktail", "ar": "كوكتيل", "price": 25},
+      {"id": 179, "catEn": "Shisha", "catAr": "شيشة", "en": "Shisha Al-Gharshoub", "ar": "شيشة القرشوب", "price": 35}
+    ];
+
+    // Category Metadata with curated emojis & clean slugs
+    const CATEGORY_META = {
+      "Soups": { icon: "🍲", ar: "شوربة" },
+      "Appetizers": { icon: "🧆", ar: "مقبلات" },
+      "Salads": { icon: "🥗", ar: "سلطة" },
+      "Plate": { icon: "🍽️", ar: "طبق" },
+      "Sandwiches": { icon: "🥖", ar: "ساندويتشات" },
+      "Moroccan Sandwiches": { icon: "🌯", ar: "ساندويتشات مغربية" },
+      "Burger": { icon: "🍔", ar: "برجر" },
+      "Pasta": { icon: "🍝", ar: "باستا" },
+      "Biryani": { icon: "🍛", ar: "برياني" },
+      "Grills": { icon: "🔥", ar: "مشاوي" },
+      "Moroccan Tajine": { icon: "🥘", ar: "طاجين مغربي" },
+      "Shawarma": { icon: "🥙", ar: "شاورما" },
+      "Pizza": { icon: "🍕", ar: "بيتزا" },
+      "Breakfast": { icon: "🍳", ar: "فطور" },
+      "Msemen": { icon: "🥞", ar: "مسمن" },
+      "Harsha": { icon: "🫓", ar: "حرشة" },
+      "Desserts": { icon: "🍮", ar: "حلويات" },
+      "Cold Drinks": { icon: "🥤", ar: "عصائر باردة" },
+      "Hot Drinks": { icon: "☕", ar: "مشاريب ساخنة" },
+      "Shisha": { icon: "💨", ar: "شيشة" }
+    };
+
+    // Preserve natural menu category order
+    const CATEGORIES = [];
+    const seenCats = new Set();
+    MENU_ITEMS.forEach(item => {
+      if (!seenCats.has(item.catEn)) {
+        seenCats.add(item.catEn);
+        CATEGORIES.push({
+          en: item.catEn,
+          ar: item.catAr,
+          slug: item.catEn.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          icon: (CATEGORY_META[item.catEn] && CATEGORY_META[item.catEn].icon) || "🍴"
+        });
+      }
+    });
+
+    // App State
+    let currentLangMode = 'both'; // 'both' | 'ar' | 'en'
+    let searchQuery = '';
+    let activeCategorySlug = CATEGORIES[0].slug;
+    let isScrollingProgrammatically = false;
+
+    // Helper: Parse size/weight badges cleanly from item names
+    function extractSizeBadge(item) {
+      const en = item.en;
+      const ar = item.ar;
+
+      if (/\(Small\)/i.test(en)) return { en: 'Small', ar: 'صغير', cleanEn: en.replace(/\s*\(Small\)/i, ''), cleanAr: ar.replace(/\s*صغير$/, '') };
+      if (/\(Medium\)/i.test(en) || /\bMed\b/i.test(en)) return { en: 'Medium', ar: 'وسط', cleanEn: en.replace(/\s*(\(Medium\)|\bMed\b)/i, ''), cleanAr: ar.replace(/\s*وسط$/, '') };
+      if (/\(Large\)/i.test(en) || /\bLarge\b/i.test(en)) return { en: 'Large', ar: 'كبير', cleanEn: en.replace(/\s*(\(Large\)|\bLarge\b)/i, ''), cleanAr: ar.replace(/\s*كبير$/, '') };
+      if (/^1\/4 kg\s+/i.test(en)) return { en: '1/4 kg', ar: 'ربع كيلو', cleanEn: en.replace(/^1\/4 kg\s+/i, ''), cleanAr: ar.replace(/^ربع كيلو\s+/, '') };
+      if (/^1 kg\s+/i.test(en)) return { en: '1 kg', ar: '١ كيلو', cleanEn: en.replace(/^1 kg\s+/i, ''), cleanAr: ar.replace(/^كيلو\s+/, '') };
+      if (/^1\/2\s+/i.test(en)) return { en: 'Half', ar: 'نصف', cleanEn: en.replace(/^1\/2\s+/i, ''), cleanAr: ar.replace(/^نصف\s+/, '') };
+
+      return { en: null, ar: null, cleanEn: en, cleanAr: ar };
+    }
+
+    // Helper: Normalize Arabic text for forgiving search (alef/yaa/taa marbuta)
+    function normalizeArabic(str) {
+      return str
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[\u064B-\u065F]/g, '')
+        .trim();
+    }
+
+    // Format price in AED
+    function formatPrice(price) {
+      if (currentLangMode === 'ar') {
+        return `<span class="font-arabic font-extrabold text-base text-espresso">${price}</span> <span class="font-arabic text-[11px] font-bold text-amber-800">د.إ</span>`;
+      }
+      return `<span class="font-bold text-base text-espresso">${price}</span> <span class="text-[11px] font-bold text-amber-800 tracking-wide">AED</span>`;
+    }
+
+    // Render Category Pills in Sticky Sub-header
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills-container');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat.slug === activeCategorySlug;
+        let labelHtml = '';
+        if (currentLangMode === 'both') {
+          labelHtml = `<span>${cat.en}</span> <span class="font-arabic opacity-85 text-[11px]">${cat.ar}</span>`;
+        } else if (currentLangMode === 'ar') {
+          labelHtml = `<span class="font-arabic font-bold">${cat.ar}</span>`;
+        } else {
+          labelHtml = `<span>${cat.en}</span>`;
+        }
+
+        return `
+          <button
+            type="button"
+            data-cat-slug="${cat.slug}"
+            class="cat-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
+              isActive
+                ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+                : 'bg-white text-stone-700 border-stone-200/90 hover:border-amber-400'
+            }"
+          >
+            <span aria-hidden="true">${cat.icon}</span>
+            ${labelHtml}
+          </button>
+        `;
+      }).join('');
+
+      // Attach click events
+      container.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slug = btn.getAttribute('data-cat-slug');
+          scrollToCategory(slug);
+        });
+      });
+    }
+
+    // Render All-Categories Quick Jump Drawer
+    function renderCategoryDrawer() {
+      const grid = document.getElementById('drawer-categories-grid');
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const count = MENU_ITEMS.filter(i => i.catEn === cat.en).length;
+        return `
+          <button
+            type="button"
+            data-drawer-slug="${cat.slug}"
+            class="drawer-cat-btn text-left p-3 rounded-2xl bg-white hover:bg-amber-50 border border-stone-200/90 hover:border-amber-400 transition-all flex items-center justify-between gap-2 shadow-2xs"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xl shrink-0">${cat.icon}</span>
+              <div class="min-w-0">
+                ${currentLangMode !== 'ar' ? `<div class="text-xs font-bold text-espresso truncate">${cat.en}</div>` : ''}
+                ${currentLangMode !== 'en' ? `<div class="font-arabic text-xs font-bold text-amber-800 truncate">${cat.ar}</div>` : ''}
+              </div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-sand text-stone-700">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.drawer-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slug = btn.getAttribute('data-drawer-slug');
+          closeCategoryDrawer();
+          if (searchQuery) {
+            clearSearch();
+          }
+          setTimeout(() => scrollToCategory(slug), 60);
+        });
+      });
+    }
+
+    // Smoothly scroll to category section accounting for sticky header height
+    function scrollToCategory(slug) {
+      const section = document.getElementById(`cat-${slug}`);
+      if (!section) return;
+
+      activeCategorySlug = slug;
+      updateActivePillVisual(slug);
+
+      const headerHeight = document.getElementById('sticky-header').offsetHeight;
+      const targetY = section.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+
+      isScrollingProgrammatically = true;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      setTimeout(() => {
+        isScrollingProgrammatically = false;
+      }, 750);
+    }
+
+    // Update active state on horizontal pill bar and keep active pill centered
+    function updateActivePillVisual(slug) {
+      const container = document.getElementById('category-pills-container');
+      container.querySelectorAll('.cat-pill').forEach(btn => {
+        const isTarget = btn.getAttribute('data-cat-slug') === slug;
+        if (isTarget) {
+          btn.classList.remove('bg-white', 'text-stone-700', 'border-stone-200/90', 'hover:border-amber-400');
+          btn.classList.add('bg-amber-600', 'text-white', 'border-amber-600', 'shadow-sm');
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          btn.classList.remove('bg-amber-600', 'text-white', 'border-amber-600', 'shadow-sm');
+          btn.classList.add('bg-white', 'text-stone-700', 'border-stone-200/90', 'hover:border-amber-400');
+        }
+      });
+    }
+
+    // Render Menu Sections and View-Only Cards
+    function renderMenu() {
+      const menuContainer = document.getElementById('menu-container');
+      const emptyState = document.getElementById('empty-state');
+      const normalizedQuery = normalizeArabic(searchQuery);
+      const isSearching = normalizedQuery.length > 0;
+
+      // Filter items
+      const filteredItems = isSearching
+        ? MENU_ITEMS.filter(item => {
+            const enMatch = item.en.toLowerCase().includes(normalizedQuery);
+            const arMatch = normalizeArabic(item.ar).includes(normalizedQuery);
+            const catEnMatch = item.catEn.toLowerCase().includes(normalizedQuery);
+            const catArMatch = normalizeArabic(item.catAr).includes(normalizedQuery);
+            return enMatch || arMatch || catEnMatch || catArMatch;
+          })
+        : MENU_ITEMS;
+
+      if (filteredItems.length === 0) {
+        menuContainer.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+        return;
+      }
+
+      menuContainer.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+
+      // Group filtered items by category
+      const groupedHtml = CATEGORIES.map(cat => {
+        const itemsInCat = filteredItems.filter(item => item.catEn === cat.en);
+        if (itemsInCat.length === 0) return '';
+
+        const isArabicOnly = currentLangMode === 'ar';
+
+        const cardsHtml = itemsInCat.map(item => {
+          const parsed = extractSizeBadge(item);
+          const isSignature = item.id === 179 || item.id === 50 || item.id === 52 || item.id === 158;
+
+          let sizeBadgeHtml = '';
+          if (parsed.en) {
+            const badgeText = currentLangMode === 'both'
+              ? `${parsed.en} • ${parsed.ar}`
+              : currentLangMode === 'ar'
+                ? parsed.ar
+                : parsed.en;
+            sizeBadgeHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100/90 text-amber-900 border border-amber-300/60">${badgeText}</span>`;
+          }
+
+          let signatureBadgeHtml = '';
+          if (isSignature) {
+            const sigLabel = currentLangMode === 'ar' ? 'مميز' : currentLangMode === 'en' ? 'Signature' : 'Signature • مميز';
+            signatureBadgeHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-espresso text-amber-300">★ ${sigLabel}</span>`;
+          }
+
+          return `
+            <article class="group bg-white rounded-2xl p-3.5 border border-stone-200/80 shadow-2xs hover:border-amber-400/70 transition-all flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1 space-y-1">
+                ${
+                  currentLangMode === 'both'
+                    ? `
+                      <div class="flex flex-col gap-0.5">
+                        <h3 class="text-[15px] font-bold text-espresso leading-snug">${parsed.cleanEn}</h3>
+                        <p class="font-arabic text-[15px] font-bold text-stone-700 leading-snug" dir="rtl">${parsed.cleanAr}</p>
+                      </div>
+                    `
+                    : currentLangMode === 'ar'
+                      ? `<h3 class="font-arabic text-base font-bold text-espresso leading-snug">${parsed.cleanAr}</h3>`
+                      : `<h3 class="text-[15px] font-bold text-espresso leading-snug">${parsed.cleanEn}</h3>`
+                }
+
+                ${
+                  (sizeBadgeHtml || signatureBadgeHtml)
+                    ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5">${sizeBadgeHtml}${signatureBadgeHtml}</div>`
+                    : ''
+                }
+              </div>
+
+              <!-- View-only Price Pill (No Cart / No Add Button) -->
+              <div class="shrink-0 px-3 py-1.5 rounded-xl bg-sand/90 border border-amber-500/25 text-center min-w-[74px]">
+                ${formatPrice(item.price)}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section id="cat-${cat.slug}" data-section-slug="${cat.slug}" class="menu-section scroll-mt-36">
+            <!-- Section Header -->
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-amber-500/30">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-espresso text-lg flex items-center justify-center shadow-xs border border-amber-500/30" aria-hidden="true">
+                  ${cat.icon}
+                </span>
+                <div>
+                  ${
+                    currentLangMode === 'both'
+                      ? `
+                        <h2 class="font-serif text-lg font-bold text-espresso leading-tight">${cat.en}</h2>
+                        <p class="font-arabic text-sm font-bold text-amber-800 leading-tight">${cat.ar}</p>
+                      `
+                      : currentLangMode === 'ar'
+                        ? `<h2 class="font-arabic text-lg font-extrabold text-espresso leading-tight">${cat.ar}</h2>`
+                        : `<h2 class="font-serif text-lg font-bold text-espresso leading-tight">${cat.en}</h2>`
+                  }
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-200/75 text-stone-700">
+                ${itemsInCat.length}
+              </span>
+            </div>
+
+            <!-- Section Items List -->
+            <div class="space-y-2.5">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      menuContainer.innerHTML = groupedHtml;
+    }
+
+    // Switch Language Mode ('both' | 'ar' | 'en')
+    function setLanguageMode(mode) {
+      currentLangMode = mode;
+
+      // Set page direction for clean RTL experience when Arabic-only is selected
+      const appShell = document.getElementById('app-shell');
+      const searchInput = document.getElementById('search-input');
+      const allCatsLabel = document.getElementById('all-cats-label');
+
+      if (mode === 'ar') {
+        appShell.setAttribute('dir', 'rtl');
+        searchInput.placeholder = 'ابحث عن طبق، مشروب، أو شيشة...';
+        searchInput.classList.remove('pl-9', 'pr-9');
+        searchInput.classList.add('pr-9', 'pl-9', 'font-arabic');
+        allCatsLabel.textContent = 'الأقسام';
+        allCatsLabel.classList.add('font-arabic');
+      } else if (mode === 'en') {
+        appShell.setAttribute('dir', 'ltr');
+        searchInput.placeholder = 'Search dish, drink, or shisha...';
+        searchInput.classList.remove('font-arabic');
+        allCatsLabel.textContent = 'Sections';
+        allCatsLabel.classList.remove('font-arabic');
+      } else {
+        appShell.setAttribute('dir', 'ltr');
+        searchInput.placeholder = 'Search dish, drink, or shisha... ابحث في القائمة';
+        searchInput.classList.remove('font-arabic');
+        allCatsLabel.textContent = 'Sections';
+        allCatsLabel.classList.remove('font-arabic');
+      }
+
+      // Update active pill styling
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-lang-mode') === mode;
+        if (isSelected) {
+          btn.classList.remove('text-stone-300', 'hover:text-white');
+          btn.classList.add('bg-amber-600', 'text-white', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-amber-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-stone-300', 'hover:text-white');
+        }
+      });
+
+      renderCategoryPills();
+      renderCategoryDrawer();
+      renderMenu();
+    }
+
+    // Search handlers
+    const searchInputEl = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim().length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+        clearSearchBtn.classList.add('flex');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+        clearSearchBtn.classList.remove('flex');
+      }
+      renderMenu();
+    });
+
+    function clearSearch() {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      clearSearchBtn.classList.remove('flex');
+      renderMenu();
+    }
+
+    clearSearchBtn.addEventListener('click', clearSearch);
+    document.getElementById('reset-search-empty-btn').addEventListener('click', clearSearch);
+
+    // Language switcher events
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setLanguageMode(btn.getAttribute('data-lang-mode'));
+      });
+    });
+
+    // Category Drawer Open/Close
+    const categoryDrawer = document.getElementById('category-drawer');
+    function openCategoryDrawer() {
+      categoryDrawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCategoryDrawer() {
+      categoryDrawer.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('open-cat-drawer-btn').addEventListener('click', openCategoryDrawer);
+    document.getElementById('close-cat-drawer-btn').addEventListener('click', closeCategoryDrawer);
+    categoryDrawer.addEventListener('click', (e) => {
+      if (e.target === categoryDrawer) closeCategoryDrawer();
+    });
+
+    // Scroll-Spy & Back-To-Top Button
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    window.addEventListener('scroll', () => {
+      // Show/Hide back-to-top
+      if (window.scrollY > 450) {
+        backToTopBtn.classList.remove('hidden');
+        backToTopBtn.classList.add('flex');
+      } else {
+        backToTopBtn.classList.add('hidden');
+        backToTopBtn.classList.remove('flex');
+      }
+
+      // Scroll-spy for category pills
+      if (isScrollingProgrammatically || searchQuery.trim().length > 0) return;
+
+      const headerHeight = document.getElementById('sticky-header').offsetHeight;
+      const sections = document.querySelectorAll('.menu-section');
+      let currentSlug = activeCategorySlug;
+
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= headerHeight + 48) {
+          currentSlug = sec.getAttribute('data-section-slug');
+        }
+      });
+
+      if (currentSlug && currentSlug !== activeCategorySlug) {
+        activeCategorySlug = currentSlug;
+        updateActivePillVisual(currentSlug);
+      }
+    }, { passive: true });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // QR Code Modal & Generator Logic
+    const qrModal = document.getElementById('qr-modal');
+    const qrCanvasContainer = document.getElementById('qrcode-canvas');
+    const qrUrlInput = document.getElementById('qr-url-input');
+
+    function generateQRCode(urlText) {
+      qrCanvasContainer.innerHTML = '';
+      const targetUrl = (urlText && urlText.trim()) ? urlText.trim() : window.location.href;
+      try {
+        new QRCode(qrCanvasContainer, {
+          text: targetUrl,
+          width: 190,
+          height: 190,
+          colorDark: '#1C1917',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } catch (err) {
+        qrCanvasContainer.innerHTML = `<p class="text-xs text-red-600 p-4">Unable to render QR code for this URL.</p>`;
+      }
+    }
+
+    function openQrModal() {
+      const currentHref = window.location.href.startsWith('http')
+        ? window.location.href
+        : 'https://algarshoub-menu.com';
+      qrUrlInput.value = currentHref;
+      generateQRCode(currentHref);
+      qrModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQrModal() {
+      qrModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('open-qr-btn').addEventListener('click', openQrModal);
+    document.getElementById('footer-qr-btn').addEventListener('click', openQrModal);
+    document.getElementById('close-qr-btn').addEventListener('click', closeQrModal);
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) closeQrModal();
+    });
+
+    document.getElementById('update-qr-btn').addEventListener('click', () => {
+      generateQRCode(qrUrlInput.value);
+    });
+
+    document.getElementById('print-qr-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('download-qr-btn').addEventListener('click', () => {
+      const img = qrCanvasContainer.querySelector('img');
+      const canvas = qrCanvasContainer.querySelector('canvas');
+      const dataUrl = img && img.src ? img.src : (canvas ? canvas.toDataURL('image/png') : null);
+      if (!dataUrl) return;
+
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = 'Al-Garshoub-Menu-QR.png';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    // Escape key closes open modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCategoryDrawer();
+        closeQrModal();
+      }
+    });
+
+    // Initial Render
+    renderCategoryPills();
+    renderCategoryDrawer();
+    renderMenu();
+  </script>
+</body>
+</html>
